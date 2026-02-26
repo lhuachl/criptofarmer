@@ -1,0 +1,11 @@
+ccxt
+playwright
+playwright-stealth
+supabase
+groq
+python-dotenv
+torch
+pandas
+numpy
+pyyaml
+pytest

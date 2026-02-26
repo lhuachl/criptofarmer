@@ -1,0 +1,58 @@
+trading:
+  window_start_utc: 13
+  window_end_utc: 21
+  max_hold_minutes: 90
+  max_trades_simultaneous: 2
+
+risk:
+  max_risk_per_trade_pct: 0.75
+  leverage_min: 8
+  leverage_max: 15
+
+profit_split:
+  long_term_btc: 0.70
+  compounding: 0.20
+  support_fund: 0.07
+  emergency: 0.03
+
+supabase:
+  url: "https://tu-proyecto.supabase.co"
+  key: ""
+  events_table: "events_3stars"
+  predictions_table: "nn_predictions"
+  trades_table: "trades"
+  daily_metrics_table: "daily_metrics"
+  regime_states_table: "regime_states"
+
+binance:
+  testnet: true
+  api_key: ""
+  api_secret: ""
+  symbol: "BTC/USDT:USDT"
+
+models:
+  neural_path: "models/btc_nn.pt"
+  retrain_every_days: 28
+
+scraper:
+  check_interval_minutes: 15
+  use_stealth: true
+  calendar_url: "https://es.investing.com/economic-calendar/"
+  countries:
+    - "estados unidos"
+    - "china"
+    - "eurozona"
+
+llm:
+  provider: "groq"
+  model: "llama-3.1-8b-instant"
+  enabled: true
+
+execution:
+  min_tradeability_score: 0.65
+  tp_pct_min: 0.8
+  tp_pct_max: 2.0
+  trailing_pct: 0.8
+  sl_pct_min: 1.0
+  sl_pct_max: 1.5
+  entry_mode: "release_or_ema_confirmation"
